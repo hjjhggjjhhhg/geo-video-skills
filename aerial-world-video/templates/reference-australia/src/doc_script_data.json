@@ -1,0 +1,813 @@
+{
+  "durationSec": 186.16,
+  "endCreditStartSec": 178.16,
+  "acts": {
+    "intro": {
+      "start": 0.0,
+      "end": 20.132,
+      "title": "序章 · 孤立的大陆",
+      "en": "PROLOGUE"
+    },
+    "sydney": {
+      "start": 20.132,
+      "end": 49.592,
+      "title": "第一站 · 杰克逊港",
+      "en": "SYDNEY HARBOUR"
+    },
+    "reef": {
+      "start": 49.592,
+      "end": 70.712,
+      "title": "第二站 · 珊瑚海",
+      "en": "GREAT BARRIER REEF"
+    },
+    "uluru": {
+      "start": 70.712,
+      "end": 95.939,
+      "title": "第三站 · 红色中心",
+      "en": "THE RED CENTRE"
+    },
+    "perth": {
+      "start": 95.939,
+      "end": 117.432,
+      "title": "第四站 · 西海岸",
+      "en": "WESTERN COAST"
+    },
+    "south": {
+      "start": 117.432,
+      "end": 159.651,
+      "title": "第五站 · 南岸与岛屿",
+      "en": "SOUTHERN COAST"
+    },
+    "finale": {
+      "start": 159.651,
+      "end": 178.16,
+      "title": "终章 · 孤立与时间",
+      "en": "FINALE"
+    }
+  },
+  "beats": [
+    {
+      "id": "s01",
+      "act": "intro",
+      "start": 2.4,
+      "end": 10.58,
+      "slotStart": 0.0,
+      "slotEnd": 10.58,
+      "subtitles": [
+        {
+          "text": "澳大利亚，一片被海洋隔离了数千万年的大陆",
+          "start": 2.4,
+          "end": 6.053
+        },
+        {
+          "text": "独特的演化路径",
+          "start": 6.603,
+          "end": 7.995
+        },
+        {
+          "text": "塑造出地球上罕见的生命图景",
+          "start": 7.995,
+          "end": 10.58
+        }
+      ]
+    },
+    {
+      "id": "s02",
+      "act": "intro",
+      "start": 11.08,
+      "end": 20.132,
+      "slotStart": 10.58,
+      "slotEnd": 20.132,
+      "subtitles": [
+        {
+          "text": "从印度洋到太平洋",
+          "start": 11.08,
+          "end": 12.918
+        },
+        {
+          "text": "从红色内陆到珊瑚海",
+          "start": 12.918,
+          "end": 14.986
+        },
+        {
+          "text": "这段空中旅程",
+          "start": 15.536,
+          "end": 16.915
+        },
+        {
+          "text": "将从卫星视角重新认识这片大陆",
+          "start": 16.915,
+          "end": 20.132
+        }
+      ]
+    },
+    {
+      "id": "s03",
+      "act": "sydney",
+      "start": 21.582,
+      "end": 28.345,
+      "slotStart": 20.132,
+      "slotEnd": 28.345,
+      "subtitles": [
+        {
+          "text": "航线从东海岸开始",
+          "start": 21.582,
+          "end": 23.191
+        },
+        {
+          "text": "悉尼，澳大利亚最早的欧洲定居点",
+          "start": 23.741,
+          "end": 26.618
+        },
+        {
+          "text": "坐落在杰克逊港两岸",
+          "start": 26.618,
+          "end": 28.345
+        }
+      ]
+    },
+    {
+      "id": "s04",
+      "act": "sydney",
+      "start": 28.845,
+      "end": 35.051,
+      "slotStart": 28.345,
+      "slotEnd": 35.051,
+      "subtitles": [
+        {
+          "text": "1973年落成的悉尼歌剧院",
+          "start": 28.845,
+          "end": 31.289
+        },
+        {
+          "text": "以壳片屋顶成为南半球最具辨识度的建筑之一",
+          "start": 31.289,
+          "end": 35.051
+        }
+      ]
+    },
+    {
+      "id": "s05",
+      "act": "sydney",
+      "start": 35.551,
+      "end": 43.017,
+      "slotStart": 35.051,
+      "slotEnd": 43.017,
+      "subtitles": [
+        {
+          "text": "海港大桥横跨杰克逊港",
+          "start": 35.551,
+          "end": 37.743
+        },
+        {
+          "text": "1932年通车",
+          "start": 37.743,
+          "end": 39.277
+        },
+        {
+          "text": "直到今天，它仍是城市天际线的一部分",
+          "start": 39.827,
+          "end": 43.017
+        }
+      ]
+    },
+    {
+      "id": "s06",
+      "act": "sydney",
+      "start": 43.517,
+      "end": 49.592,
+      "slotStart": 43.017,
+      "slotEnd": 49.592,
+      "subtitles": [
+        {
+          "text": "向西进入桉树林",
+          "start": 43.517,
+          "end": 45.045
+        },
+        {
+          "text": "考拉每天睡眠十八到二十小时",
+          "start": 45.595,
+          "end": 48.33
+        },
+        {
+          "text": "以桉树叶为食",
+          "start": 48.33,
+          "end": 49.592
+        }
+      ]
+    },
+    {
+      "id": "s07",
+      "act": "reef",
+      "start": 51.042,
+      "end": 58.223,
+      "slotStart": 49.592,
+      "slotEnd": 58.223,
+      "subtitles": [
+        {
+          "text": "沿东海岸向北",
+          "start": 51.042,
+          "end": 52.46
+        },
+        {
+          "text": "海水逐渐变浅",
+          "start": 52.46,
+          "end": 53.878
+        },
+        {
+          "text": "大堡礁沿着昆士兰海岸延伸约两千三百公里",
+          "start": 54.428,
+          "end": 58.223
+        }
+      ]
+    },
+    {
+      "id": "s08",
+      "act": "reef",
+      "start": 58.723,
+      "end": 64.025,
+      "slotStart": 58.223,
+      "slotEnd": 64.025,
+      "subtitles": [
+        {
+          "text": "它由近三千座独立珊瑚礁组成",
+          "start": 58.723,
+          "end": 61.276
+        },
+        {
+          "text": "是地球上规模最大的珊瑚礁系统",
+          "start": 61.276,
+          "end": 64.025
+        }
+      ]
+    },
+    {
+      "id": "s09",
+      "act": "reef",
+      "start": 64.525,
+      "end": 70.712,
+      "slotStart": 64.025,
+      "slotEnd": 70.712,
+      "subtitles": [
+        {
+          "text": "绿海龟在珊瑚礁间觅食",
+          "start": 64.525,
+          "end": 66.551
+        },
+        {
+          "text": "它们可以跨越数千公里",
+          "start": 67.101,
+          "end": 69.002
+        },
+        {
+          "text": "回到出生的海滩产卵",
+          "start": 69.002,
+          "end": 70.712
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "act": "uluru",
+      "start": 72.162,
+      "end": 79.703,
+      "slotStart": 70.712,
+      "slotEnd": 79.703,
+      "subtitles": [
+        {
+          "text": "航线转向内陆",
+          "start": 72.162,
+          "end": 73.523
+        },
+        {
+          "text": "植被退去，地表露出铁锈般的红色",
+          "start": 74.073,
+          "end": 77.201
+        },
+        {
+          "text": "这里是澳大利亚的红色中心",
+          "start": 77.201,
+          "end": 79.703
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "act": "uluru",
+      "start": 80.203,
+      "end": 88.906,
+      "slotStart": 79.703,
+      "slotEnd": 88.906,
+      "subtitles": [
+        {
+          "text": "乌鲁鲁是一块砂岩巨岩",
+          "start": 80.203,
+          "end": 82.148
+        },
+        {
+          "text": "高出周围平原三百四十八米",
+          "start": 82.148,
+          "end": 84.482
+        },
+        {
+          "text": "对阿南古族而言",
+          "start": 85.032,
+          "end": 86.46
+        },
+        {
+          "text": "这里是祖先故事发生的地方",
+          "start": 86.46,
+          "end": 88.906
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "act": "uluru",
+      "start": 89.406,
+      "end": 95.939,
+      "slotStart": 88.906,
+      "slotEnd": 95.939,
+      "subtitles": [
+        {
+          "text": "袋鼠用强壮的后肢跳跃前进",
+          "start": 89.406,
+          "end": 91.893
+        },
+        {
+          "text": "红大袋鼠是现存最大的有袋类动物",
+          "start": 92.443,
+          "end": 95.939
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "act": "perth",
+      "start": 97.389,
+      "end": 104.71,
+      "slotStart": 95.939,
+      "slotEnd": 104.71,
+      "subtitles": [
+        {
+          "text": "向西飞越古老的高原",
+          "start": 97.389,
+          "end": 99.165
+        },
+        {
+          "text": "印度洋的海风带来另一座城市",
+          "start": 99.165,
+          "end": 101.73
+        },
+        {
+          "text": "珀斯，澳大利亚西海岸的门户",
+          "start": 102.28,
+          "end": 104.71
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "act": "perth",
+      "start": 105.21,
+      "end": 110.786,
+      "slotStart": 104.71,
+      "slotEnd": 110.786,
+      "subtitles": [
+        {
+          "text": "天鹅河穿城而过",
+          "start": 105.21,
+          "end": 106.877
+        },
+        {
+          "text": "伊丽莎白码头与城市天际线倒映在水面上",
+          "start": 107.427,
+          "end": 110.786
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "act": "perth",
+      "start": 111.286,
+      "end": 117.432,
+      "slotStart": 110.786,
+      "slotEnd": 117.432,
+      "subtitles": [
+        {
+          "text": "外海的罗特尼斯岛上",
+          "start": 111.286,
+          "end": 113.076
+        },
+        {
+          "text": "生活着短尾矮袋鼠",
+          "start": 113.076,
+          "end": 114.666
+        },
+        {
+          "text": "它们只在少数岛屿上自然分布",
+          "start": 115.216,
+          "end": 117.432
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "act": "south",
+      "start": 118.882,
+      "end": 125.863,
+      "slotStart": 117.432,
+      "slotEnd": 125.863,
+      "subtitles": [
+        {
+          "text": "沿大澳大利亚湾向东南",
+          "start": 118.882,
+          "end": 120.928
+        },
+        {
+          "text": "海岸线变得陡峭",
+          "start": 120.928,
+          "end": 122.361
+        },
+        {
+          "text": "南大洋的浪，塑造着维多利亚州南岸",
+          "start": 122.911,
+          "end": 125.863
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "act": "south",
+      "start": 126.363,
+      "end": 133.592,
+      "slotStart": 125.863,
+      "slotEnd": 133.592,
+      "subtitles": [
+        {
+          "text": "十二门徒岩是石灰岩海岸被海浪侵蚀后留下的岩柱",
+          "start": 126.363,
+          "end": 130.892
+        },
+        {
+          "text": "海水仍在改变它们的轮廓",
+          "start": 131.442,
+          "end": 133.592
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "act": "south",
+      "start": 134.092,
+      "end": 141.931,
+      "slotStart": 133.592,
+      "slotEnd": 141.931,
+      "subtitles": [
+        {
+          "text": "墨尔本的弗林德斯街车站在1910年落成",
+          "start": 134.092,
+          "end": 137.347
+        },
+        {
+          "text": "金色穹顶和钟楼",
+          "start": 137.897,
+          "end": 139.383
+        },
+        {
+          "text": "见证了这座城市的铁路时代",
+          "start": 139.383,
+          "end": 141.931
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "act": "south",
+      "start": 142.431,
+      "end": 151.964,
+      "slotStart": 141.931,
+      "slotEnd": 151.964,
+      "subtitles": [
+        {
+          "text": "越过巴斯海峡",
+          "start": 142.431,
+          "end": 143.616
+        },
+        {
+          "text": "塔斯马尼亚的森林与湿地保存着更原始的生态",
+          "start": 143.616,
+          "end": 147.566
+        },
+        {
+          "text": "袋熊在夜间挖掘洞穴",
+          "start": 148.116,
+          "end": 150.04
+        },
+        {
+          "text": "白天在洞口附近活动",
+          "start": 150.04,
+          "end": 151.964
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "act": "south",
+      "start": 152.464,
+      "end": 159.651,
+      "slotStart": 151.964,
+      "slotEnd": 159.651,
+      "subtitles": [
+        {
+          "text": "海岸边，小蓝企鹅在日落时归巢",
+          "start": 152.464,
+          "end": 155.26
+        },
+        {
+          "text": "在内陆的溪流里",
+          "start": 155.81,
+          "end": 157.304
+        },
+        {
+          "text": "鸭嘴兽用喙寻找水生昆虫",
+          "start": 157.304,
+          "end": 159.651
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "act": "finale",
+      "start": 161.101,
+      "end": 169.025,
+      "slotStart": 159.651,
+      "slotEnd": 169.025,
+      "subtitles": [
+        {
+          "text": "从海港到珊瑚海",
+          "start": 161.101,
+          "end": 162.758
+        },
+        {
+          "text": "从红色内陆到温带岛屿",
+          "start": 162.758,
+          "end": 165.126
+        },
+        {
+          "text": "澳大利亚的景观",
+          "start": 165.676,
+          "end": 167.055
+        },
+        {
+          "text": "由孤立与时间共同塑造",
+          "start": 167.055,
+          "end": 169.025
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "act": "finale",
+      "start": 169.525,
+      "end": 174.556,
+      "slotStart": 169.025,
+      "slotEnd": 178.16,
+      "subtitles": [
+        {
+          "text": "穿过云层，回望这片大陆",
+          "start": 169.525,
+          "end": 172.089
+        },
+        {
+          "text": "它的故事，仍在继续",
+          "start": 172.639,
+          "end": 174.556
+        }
+      ]
+    }
+  ],
+  "photos": [
+    {
+      "beatId": "s04",
+      "act": "sydney",
+      "start": 28.545,
+      "end": 35.451,
+      "type": "video",
+      "file": "videos/opera.mp4",
+      "videoStart": 1.6,
+      "tag": "世界文化遗产",
+      "title": "悉尼歌剧院",
+      "sub": "Sydney Opera House · 1973年落成的壳片屋顶",
+      "zoomFrom": 1.0,
+      "zoomTo": 1.06,
+      "panX": -0.8,
+      "credit": "Sydney Opera House drone — Tim Astor, CC BY 3.0"
+    },
+    {
+      "beatId": "s05",
+      "act": "sydney",
+      "start": 35.251,
+      "end": 43.251,
+      "type": "video",
+      "file": "videos/bridge.mp4",
+      "videoStart": 4.0,
+      "tag": "城市地标",
+      "title": "悉尼海港大桥",
+      "sub": "Sydney Harbour Bridge · 1932年通车的钢铁拱桥",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.07,
+      "panX": 0.9,
+      "credit": "Sydney Harbour Bridge time-lapse — SIB technology, CC BY 3.0"
+    },
+    {
+      "beatId": "s06",
+      "act": "sydney",
+      "start": 43.217,
+      "end": 49.992,
+      "type": "video",
+      "file": "videos/koala.mp4",
+      "videoStart": 2.0,
+      "tag": "澳洲特有物种",
+      "title": "考拉 · 树袋熊",
+      "sub": "Koala · 以桉树叶为食的有袋类动物",
+      "zoomFrom": 1.02,
+      "zoomTo": 1.09,
+      "panX": 0.5,
+      "credit": "Koala footage — Mixkit Free License"
+    },
+    {
+      "beatId": "s08",
+      "act": "reef",
+      "start": 58.423,
+      "end": 64.425,
+      "type": "video",
+      "file": "videos/reef.mp4",
+      "videoStart": 3.0,
+      "tag": "世界自然遗产",
+      "title": "大堡礁",
+      "sub": "Great Barrier Reef · 延伸约2300公里的珊瑚礁系统",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.08,
+      "panX": -1.0,
+      "credit": "Coral reef footage — Mixkit Free License"
+    },
+    {
+      "beatId": "s09",
+      "act": "reef",
+      "start": 64.225,
+      "end": 71.112,
+      "type": "video",
+      "file": "videos/turtle.mp4",
+      "videoStart": 3.0,
+      "tag": "珊瑚海洄游者",
+      "title": "绿海龟",
+      "sub": "Green Sea Turtle · 跨越数千公里回到出生地",
+      "zoomFrom": 1.02,
+      "zoomTo": 1.09,
+      "panX": 0.8,
+      "credit": "Sea turtle footage — Mixkit Free License"
+    },
+    {
+      "beatId": "s11",
+      "act": "uluru",
+      "start": 79.903,
+      "end": 87.903,
+      "type": "video",
+      "file": "videos/uluru.mp4",
+      "videoStart": 0.8,
+      "tag": "世界文化与自然双遗产",
+      "title": "乌鲁鲁",
+      "sub": "Uluru · 高出平原348米的砂岩巨岩",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.08,
+      "panX": -0.6,
+      "credit": "Uluru in heavy downpour — HypoMix, CC BY 3.0"
+    },
+    {
+      "beatId": "s12",
+      "act": "uluru",
+      "start": 89.106,
+      "end": 96.339,
+      "type": "video",
+      "file": "videos/kangaroo.mp4",
+      "videoStart": 1.0,
+      "tag": "澳洲特有物种",
+      "title": "红大袋鼠",
+      "sub": "Red Kangaroo · 现存最大的有袋类动物",
+      "zoomFrom": 1.02,
+      "zoomTo": 1.08,
+      "panX": 0.7,
+      "credit": "Kangaroo footage — Mixkit Free License"
+    },
+    {
+      "beatId": "s14",
+      "act": "perth",
+      "start": 104.91,
+      "end": 111.186,
+      "type": "photo",
+      "file": "photos/08_perth_skyline.jpg",
+      "tag": "西澳门户",
+      "title": "珀斯 · 伊丽莎白码头",
+      "sub": "Perth Elizabeth Quay · 天鹅河畔的城市天际线",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.08,
+      "panX": -1.0,
+      "credit": "Perth skyline — Steelkamp, CC0 (Wikimedia Commons)"
+    },
+    {
+      "beatId": "s15",
+      "act": "perth",
+      "start": 110.986,
+      "end": 117.832,
+      "type": "video",
+      "file": "videos/quokka.mp4",
+      "videoStart": 2.0,
+      "tag": "罗特尼斯岛特有",
+      "title": "短尾矮袋鼠",
+      "sub": "Quokka · 仅分布于少数岛屿",
+      "zoomFrom": 1.02,
+      "zoomTo": 1.08,
+      "panX": 0.6,
+      "credit": "Quokka — Gnangarra, CC BY 2.5 AU"
+    },
+    {
+      "beatId": "s17",
+      "act": "south",
+      "start": 126.063,
+      "end": 133.992,
+      "type": "video",
+      "file": "videos/apostles.mp4",
+      "videoStart": 0.5,
+      "tag": "海岸地貌",
+      "title": "十二门徒岩",
+      "sub": "Twelve Apostles · 海浪侵蚀留下的石灰岩柱",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.07,
+      "panX": -0.9,
+      "credit": "Twelve Apostles footage — Mixkit Free License"
+    },
+    {
+      "beatId": "s18",
+      "act": "south",
+      "start": 133.792,
+      "end": 141.792,
+      "type": "photo",
+      "file": "photos/11_flinders_station.jpg",
+      "tag": "历史建筑",
+      "title": "弗林德斯街车站",
+      "sub": "Flinders Street Station · 1909年启用的铁路枢纽",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.08,
+      "panX": 0.8,
+      "credit": "Flinders Street Station — Fabian Mardi, CC0 (Unsplash via Wikimedia Commons)"
+    },
+    {
+      "beatId": "s19",
+      "act": "south",
+      "start": 142.131,
+      "end": 150.131,
+      "type": "video",
+      "file": "videos/wombat.mp4",
+      "videoStart": 1.0,
+      "tag": "澳洲特有物种",
+      "title": "澳洲袋熊",
+      "sub": "Common Wombat · 夜间挖掘洞穴的有袋类动物",
+      "zoomFrom": 1.02,
+      "zoomTo": 1.08,
+      "panX": -0.6,
+      "credit": "Wombat eating in the snow — Debra McDougall, CC BY 3.0"
+    },
+    {
+      "beatId": "s20_a",
+      "act": "south",
+      "start": 152.164,
+      "end": 156.451,
+      "type": "video",
+      "file": "videos/penguin.mp4",
+      "videoStart": 2.0,
+      "tag": "世界最小企鹅",
+      "title": "小蓝企鹅",
+      "sub": "Little Penguin · 日落时归巢的海岸精灵",
+      "zoomFrom": 1.02,
+      "zoomTo": 1.08,
+      "panX": 0.6,
+      "credit": "Little penguin footage — Mixkit Free License"
+    },
+    {
+      "beatId": "s20_b",
+      "act": "south",
+      "start": 156.001,
+      "end": 160.051,
+      "type": "photo",
+      "file": "photos/14_platypus.jpg",
+      "tag": "卵生哺乳动物",
+      "title": "鸭嘴兽",
+      "sub": "Platypus · 用喙寻找水生昆虫的古老物种",
+      "zoomFrom": 1.01,
+      "zoomTo": 1.07,
+      "panX": -0.6,
+      "credit": "Platypus, Broken River — Steven Penton, CC BY 2.0"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "geo-slice-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "bundle": "remotion bundle src/index.ts --out-dir=out/bundle",
+    "cover": "remotion still out/bundle RegionCover out/cover.jpg --image-format=jpeg --jpeg-quality=95 --gl=angle",
+    "render": "remotion render out/bundle RegionSlice out/raw_video.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --gl=angle --concurrency=4"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.0.0",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/three": "4.0.548",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.548",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.174.0",
+    "typescript": "^5.7.0"
+  }
+}

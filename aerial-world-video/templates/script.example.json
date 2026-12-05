@@ -1,0 +1,173 @@
+{
+  "regionName": "新西兰",
+  "regionNameEn": "New Zealand",
+  "config": {
+    "voice": "zh-CN-YunjianNeural",
+    "rate": "+5%",
+    "pitch": "-4Hz",
+    "sentenceGap": 0.55,
+    "beatGap": 0.50,
+    "chapterGap": 1.45,
+    "firstGap": 2.40,
+    "lastHold": 2.60,
+    "endCredit": 8.0,
+    "targetActiveRmsDb": -20.0,
+    "profile": "warm"
+  },
+  "beats": [
+    {
+      "id": "s01",
+      "act": "intro",
+      "title": "序章 · 长白云之乡",
+      "en": "PROLOGUE",
+      "lines": [
+        "在新西兰，海洋把陆地切成狭长的两段。",
+        "从北岛到南岛，火山、冰川与峡湾挤在不到一千公里的距离里。"
+      ],
+      "media": null
+    },
+    {
+      "id": "s02",
+      "act": "intro",
+      "title": "序章 · 长白云之乡",
+      "en": "PROLOGUE",
+      "lines": [
+        "这段空中旅程，从奥克兰的火山港出发。",
+        "一路向南，穿过地热区、南阿尔卑斯与米尔福德峡湾。"
+      ],
+      "media": null
+    },
+    {
+      "id": "s03",
+      "act": "north",
+      "title": "第一站 · 北岛火山",
+      "en": "NORTH ISLAND",
+      "lines": [
+        "奥克兰建在几十座死火山之上。",
+        "城市与海湾交错，形成了新西兰最密集的水岸天际线。"
+      ],
+      "media": {
+        "type": "video",
+        "file": "videos/auckland.mp4",
+        "videoStart": 1.0,
+        "tag": "千帆之城",
+        "title": "奥克兰 · 火山港",
+        "sub": "Auckland · 建在火山场上的水岸城市",
+        "zoomFrom": 1.01,
+        "zoomTo": 1.07,
+        "panX": -0.8,
+        "credit": "Auckland footage — Mixkit Free License"
+      }
+    },
+    {
+      "id": "s04",
+      "act": "north",
+      "title": "第一站 · 北岛火山",
+      "en": "NORTH ISLAND",
+      "lines": [
+        "向南进入罗托鲁瓦，地热蒸汽从地表升起。",
+        "这里位于陶波火山区边缘，温泉与间歇泉仍在改变地貌。"
+      ],
+      "media": {
+        "type": "video",
+        "file": "videos/rotorua.mp4",
+        "videoStart": 1.0,
+        "tag": "地热区",
+        "title": "罗托鲁瓦",
+        "sub": "Rotorua · 陶波火山区的地热城市",
+        "zoomFrom": 1.02,
+        "zoomTo": 1.08,
+        "panX": 0.6,
+        "credit": "Rotorua footage — Mixkit Free License"
+      }
+    },
+    {
+      "id": "s05",
+      "act": "north",
+      "title": "第一站 · 北岛火山",
+      "en": "NORTH ISLAND",
+      "lines": [
+        "库克海峡把北岛与南岛分开。",
+        "海峡风急浪高，却是两座岛屿之间最短的通道。"
+      ],
+      "media": null
+    },
+    {
+      "id": "s06",
+      "act": "south",
+      "title": "第二站 · 南阿尔卑斯",
+      "en": "SOUTHERN ALPS",
+      "lines": [
+        "越过海峡，南岛被南阿尔卑斯山一分为二。",
+        "山脉从西南延伸向东北，冰川在峰顶与雨林之间流动。"
+      ],
+      "media": null
+    },
+    {
+      "id": "s07",
+      "act": "south",
+      "title": "第二站 · 南阿尔卑斯",
+      "en": "SOUTHERN ALPS",
+      "lines": [
+        "库克山海拔三千七百二十四米，是新西兰最高峰。",
+        "它所在的奥拉基/库克山国家公园，也是南半球冰川最集中的地区之一。"
+      ],
+      "media": {
+        "type": "video",
+        "file": "videos/mount-cook.mp4",
+        "videoStart": 1.0,
+        "tag": "新西兰最高峰",
+        "title": "库克山",
+        "sub": "Aoraki / Mount Cook · 海拔 3724 米",
+        "zoomFrom": 1.01,
+        "zoomTo": 1.07,
+        "panX": -0.7,
+        "credit": "Mount Cook footage — Mixkit Free License"
+      }
+    },
+    {
+      "id": "s08",
+      "act": "south",
+      "title": "第二站 · 南阿尔卑斯",
+      "en": "SOUTHERN ALPS",
+      "lines": [
+        "继续向南，冰川切出深谷。",
+        "米尔福德峡湾从塔斯曼海伸入内陆，两侧是近乎垂直的岩壁。"
+      ],
+      "media": {
+        "type": "video",
+        "file": "videos/milford.mp4",
+        "videoStart": 1.0,
+        "tag": "峡湾地貌",
+        "title": "米尔福德峡湾",
+        "sub": "Milford Sound · 冰川切出的深水峡湾",
+        "zoomFrom": 1.01,
+        "zoomTo": 1.08,
+        "panX": 0.8,
+        "credit": "Milford Sound footage — Mixkit Free License"
+      }
+    },
+    {
+      "id": "s09",
+      "act": "finale",
+      "title": "终章 · 两座岛的距离",
+      "en": "FINALE",
+      "lines": [
+        "从火山港到冰川峡湾，新西兰把多种地貌压缩在狭长的岛屿上。",
+        "海洋塑造了它，也把它与整个世界隔开。"
+      ],
+      "media": null
+    },
+    {
+      "id": "s10",
+      "act": "finale",
+      "title": "终章 · 两座岛的距离",
+      "en": "FINALE",
+      "lines": [
+        "穿过云层，回望这片长白云之乡。",
+        "它的故事，仍在继续。"
+      ],
+      "media": null
+    }
+  ]
+}

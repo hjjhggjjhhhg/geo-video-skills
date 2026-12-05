@@ -1,0 +1,115 @@
+{
+  "regionName": "美国",
+  "projection": {
+    "lon0": -97.5,
+    "lat0": 38.5,
+    "xMin": -0.44,
+    "xMax": 0.44,
+    "yMin": -0.28,
+    "yMax": 0.28
+  },
+  "slice": {
+    "axis": "parallel",
+    "label": "北纬 38.5°",
+    "spanStartLaea": -0.38,
+    "spanEndLaea": 0.36
+  },
+  "texture": {
+    "width": 2816
+  },
+  "elevation": {
+    "minMeters": -200,
+    "maxMeters": 5000,
+    "refPeakMeters": 4400,
+    "snowBoostStartMeters": 2400
+  },
+  "tiles": {
+    "zoom": 6,
+    "lonMin": -128.0,
+    "lonMax": -64.0,
+    "latMin": 23.0,
+    "latMax": 51.0
+  },
+  "mask": {
+    "countryNames": ["United States of America"],
+    "isoA3": ["USA"],
+    "bboxLonLat": [-126.0, -66.0, 24.0, 50.0],
+    "minIslandAreaPx": 160
+  },
+  "highlightZones": [
+    {
+      "name": "greatPlains",
+      "featherPx": 65,
+      "polygonLonLat": [
+        [-104.5, 48.8], [-94.0, 48.5], [-85.0, 42.0], [-88.0, 31.0],
+        [-97.5, 27.5], [-104.0, 32.0], [-105.0, 40.0]
+      ]
+    },
+    {
+      "name": "rockies",
+      "featherPx": 55,
+      "polygonLonLat": [
+        [-115.0, 48.5], [-108.0, 46.0], [-105.2, 40.0], [-105.5, 35.5],
+        [-111.5, 36.0], [-115.5, 42.5]
+      ]
+    },
+    {
+      "name": "appalachians",
+      "featherPx": 50,
+      "polygonLonLat": [
+        [-71.0, 45.0], [-74.5, 41.0], [-80.5, 36.0], [-84.5, 34.0],
+        [-85.5, 35.5], [-82.0, 39.5], [-76.0, 43.5]
+      ]
+    }
+  ],
+  "mainRivers": [
+    {
+      "name": "Mississippi",
+      "zh": "密西西比河",
+      "lonLat": [
+        [-95.21, 47.24], [-93.26, 44.98], [-91.24, 43.81], [-90.58, 41.52],
+        [-90.19, 38.63], [-89.18, 37.00], [-90.05, 35.15], [-91.05, 33.40],
+        [-91.19, 30.45], [-90.07, 29.95], [-89.25, 29.15]
+      ]
+    },
+    {
+      "name": "Colorado",
+      "zh": "科罗拉多河",
+      "lonLat": [
+        [-105.82, 40.47], [-108.55, 39.06], [-109.55, 38.57], [-111.48, 36.93],
+        [-112.14, 36.05], [-114.74, 36.01], [-114.62, 34.48], [-114.62, 32.72]
+      ]
+    }
+  ],
+  "secondaryRiversNaturalEarth": {
+    "Missouri": "密苏里河",
+    "Ohio": "俄亥俄河",
+    "Columbia": "哥伦比亚河",
+    "Rio Grande": "格兰德河"
+  },
+  "places": [
+    { "zh": "旧金山", "lon": -122.42, "lat": 37.77, "type": "city", "region": "west" },
+    { "zh": "洛杉矶", "lon": -118.24, "lat": 34.05, "type": "city", "region": "west" },
+    { "zh": "惠特尼峰", "lon": -118.29, "lat": 36.58, "type": "peak", "region": "west" },
+    { "zh": "死谷", "lon": -116.82, "lat": 36.24, "type": "city", "region": "west" },
+    { "zh": "丹佛", "lon": -104.99, "lat": 39.74, "type": "city", "region": "west" },
+    { "zh": "芝加哥", "lon": -87.63, "lat": 41.88, "type": "city", "region": "plain" },
+    { "zh": "新奥尔良", "lon": -90.07, "lat": 29.95, "type": "city", "region": "plain" },
+    { "zh": "纽约", "lon": -74.01, "lat": 40.71, "type": "city", "region": "east" },
+    { "zh": "华盛顿", "lon": -77.04, "lat": 38.91, "type": "city", "region": "east" }
+  ],
+  "dividers": {
+    "west": [[-110.5, 49.0], [-108.0, 45.0], [-105.0, 40.5], [-104.8, 36.5], [-106.5, 32.0]],
+    "east": [[-75.5, 44.5], [-79.5, 41.0], [-82.5, 37.5], [-85.5, 34.0]]
+  },
+  "transects": {
+    "whitneyToDeathValley": {
+      "from": [-118.29, 36.58],
+      "to": [-116.82, 36.24]
+    },
+    "rockiesToPlains": {
+      "from": [-106.45, 39.12],
+      "to": [-100.0, 39.0]
+    }
+  }
+}
