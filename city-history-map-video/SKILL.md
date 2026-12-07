@@ -1,0 +1,132 @@
+---
+name: city-history-map-video
+description: >-
+  End-to-end, code-driven production pipeline for viral "一张地图看懂某城" Chinese historical
+  city map documentary videos (e.g., 西安、洛阳、北京、开封、成都、南京、杭州、太原等城市系列).
+  Builds 3-tier Web Mercator real AWS Mapzen Terrarium DEM parchment relief + EOX Sentinel-2
+  and Esri World Imagery satellite basemaps, samples real DEM elevation transects, renders
+  programmatic React/SVG cartography in Remotion 4 (flowing glowing rivers, multi-era city wall
+  polygons, military/migration Bezier arrows, strategic depth calipers, bamboo-slip classical
+  quotes, dynasty counters/lifespan charts, live coordinates & scale bar), synthesizes warm
+  documentary edge-tts narration with truncated-clip self-audit + multi-movement Chinese
+  pentatonic BGM, enforces 5 mandatory visual/audio QA gates, and exports 1080p MP4 + cover.
+  Use whenever the user asks to replicate or batch-produce a viral historical map explainer video
+  for any Chinese city (Xi'an, Luoyang, Beijing, Kaifeng, Chengdu, Hangzhou, etc.).
+---
+
+# City History Map Video ——「一张地图看懂一座城」代码驱动历史地图科普流水线
+
+复刻并批量生产爆款横版（`1920×1080` @ `30fps`、`5.5–8 分钟`）中国名城历史地理纪录片。核心特色：**高比例代码实现地图可视化**（真实 DEM 地形浮雕 + 卫星底图无缝切换、WGS84 亚像素投影对齐、顺流动态水系、历代古城轮廓演变、军事与漕运贝塞尔箭头、真实海拔剖面图联动、古籍竹简与政权数据看板），辅以逐句纪录片旁白、原创五声音阶多乐章配乐、1080p 封面与 5 道强制 QA 门禁。
+
+> **两条铁律**：
+> 1. **一城一魂，拒绝干巴巴编年史**：每座城先提炼一个“强反差历史开场事件 + 藏在地图里的地理宿命（核心母题）”，再选最能震撼观众的 2–3 个专属代码地图组件（如开封地上悬河与地下六层城摞城、西安汉/唐/明嵌套与三门峡卡脖子、成都都江堰鱼嘴分水与三千年城址不移）。
+> 2. **严格过五道 QA 门禁**：底图满屏无黑边校验 → 矢量叠图对齐校验 → 实景/AI 画面筛查 → TTS 截断自检与试听 → 16 帧全片关键帧抽检，全部过关才跑全片 1080p 渲染。
+
+---
+
+## 内置资源清单
+
+- **可执行流水线脚本 (`scripts/`)**：
+  - [scripts/build_city_maps.py](./scripts/build_city_maps.py) — 读取 `city_config.json`，并发抓取 AWS Mapzen Terrarium DEM + EOX Sentinel-2 + Esri World Imagery + Natural Earth 10m 湖海，生成三层满屏 Web Mercator 底图、`public/maps/map_bounds.json`、`raw_data/maps_qa_preview.jpg` 及安全满屏缩放阈值 `minSafeFullBleedZoom`。
+  - [scripts/sample_dem_transect.py](./scripts/sample_dem_transect.py) — 从已缓存的 Terrarium DEM 瓦片沿城市定制路径采样真实海拔断面，输出 `public/maps/dem_transect.json`。
+  - [scripts/build_city_audio.py](./scripts/build_city_audio.py) — 逐句 `edge-tts`（含并发限流 + 截断自检自动重跑）+ 纪录片暖声 EQ/压缩 + 按 `mood` 自动编曲的五声音阶古风配乐（战鼓/弦乐/物理建模古筝/毡槌钢琴）+ 人声侧链闪避，输出 `src/timeline_data.json` 与 `public/audio/master_audio.mp3`。
+  - [scripts/fetch_city_photos.py](./scripts/fetch_city_photos.py) — Wikimedia Commons 横版 CC0/CC BY 地标照片检索、下载与 `raw_data/wiki_photos_review.jpg` 拼图审查。
+  - [scripts/render_qa_stills.cjs](./scripts/render_qa_stills.cjs) — 单次打包 + 系统 Chrome 批量渲染 16 张全片关键帧并生成 `raw_data/qa_sheet_1.jpg` / `qa_sheet_2.jpg`（规避中文路径 `icudtl.dat` 崩溃）。
+  - [scripts/render_full_video.cjs](./scripts/render_full_video.cjs) — 输出 1080p 干净封面 + 完整 1080p H.264 成片，自动执行无损 `+faststart` 封装。
+- **技术与创作手册 (`references/`)**：
+  - [references/city_blueprints.md](./references/city_blueprints.md) — **西安、洛阳、北京、开封、成都、杭州** 六大名城现成爆款母题、WGS84 坐标锚点、专属代码地图创意与竹简典籍库。
+  - [references/visual_system_and_code_map.md](./references/visual_system_and_code_map.md) — 完整色盘、排版令牌、8 大代码地图模块与音频情绪配乐规范。
+  - [references/pitfalls_and_qa_gates.md](./references/pitfalls_and_qa_gates.md) — 强制 5 道 QA 门禁清单与全部已固化避坑方案。
+- **可复用工程模板 (`templates/`)**：
+  - [templates/city_config.example.json](./templates/city_config.example.json) — 城市三层底图与真实高程剖面配置示例（西安）。
+  - [templates/script.example.json](./templates/script.example.json) — 逐句分镜脚本与配乐情绪 `mood` 示例。
+  - [templates/remotion-starter/](./templates/remotion-starter/) — 城市无关的 Remotion 4 地图引擎模板，内置 `projection.ts`、`helpers.ts`、`MapPrimitives.tsx` 与 `HudPrimitives.tsx`。
+
+---
+
+## 环境前置检查
+
+```bash
+node -v && npm -v && python3 -V && ffmpeg -version | head -n 1
+python3 -c "import PIL, numpy, scipy, edge_tts; print('Python stack OK')"
+ls "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+```
+
+---
+
+## 端到端批量复刻流程（Phase 0 → Phase 7）
+
+### Phase 0：选题破题与地理边界预检
+1. 查阅 [references/city_blueprints.md](./references/city_blueprints.md)（若为蓝图外城市，按同等结构自主设计），锁定：
+   - **开篇强钩子**（具体年份 + 戏剧性历史场景）与 **核心地理母题**（如“四塞之固 vs 三门峡漕运”、“城摞城与地上悬河”）；
+   - **7–8 个章节 + 尾声**，共 60–85 句精炼口播（每句 12–24 字，确保单行字幕清爽）；
+   - **专属代码地图高光**（2–3 个该城独有的矢量图层/剖面/形制对比 SVG）；
+   - **地缘安全检查**：纯自然地形/水系底图，不画国界线，远离争议边界。
+2. 在工作区初始化项目并复制 Remotion 模板：
+   ```bash
+   SKILL_DIR="$HOME/.agents/skills/city-history-map-video"
+   PROJECT_DIR="<WORKSPACE>/<city_id>-history-video"
+   cp -R "$SKILL_DIR/templates/remotion-starter" "$PROJECT_DIR"
+   ```
+
+### Phase 1：生成三层满屏底图与真实高程剖面（Visual Gate 1）
+1. 编写 `<PROJECT_DIR>/city_config.json`（参考 [templates/city_config.example.json](./templates/city_config.example.json)），确保 `macro` 经度跨度够宽（通常 ≥26°–30°），避免最广角镜头出现左右黑边。
+2. 执行底图与高程剖面脚本：
+   ```bash
+   python3 "$SKILL_DIR/scripts/build_city_maps.py" --config "$PROJECT_DIR/city_config.json" --project-dir "$PROJECT_DIR"
+   python3 "$SKILL_DIR/scripts/sample_dem_transect.py" --config "$PROJECT_DIR/city_config.json" --project-dir "$PROJECT_DIR"
+   ```
+3. **强制 Gate 1**：用 `read_file` 检查 `<PROJECT_DIR>/raw_data/maps_qa_preview.jpg`，确认城市中心红圈精准、地形图洁净无噪点，并记下各层 `minSafeFullBleedZoom`。
+
+### Phase 2：构建并校验城市 WGS84 矢量数据（Visual Gate 2）
+1. 编写城市矢量生成脚本，将以下精确 WGS84 数据写入 `<PROJECT_DIR>/src/city_vectors.json`（合并 `public/maps/map_bounds.json` 与 `public/maps/dem_transect.json`）：
+   - 主水系与运河折线（精确沿真实主航道）；
+   - 历代古城墙多边形（如汉/唐/明城墙）与核心城门/关隘坐标；
+   - 战略缓冲区、现代跨河桥梁或高铁/铁路走廊；
+   - 核心城市与山川地标坐标字典 `places`。
+2. **强制 Gate 2**：用 Python PIL 将所有河流与城墙多边形叠画到 `city_satellite.jpg` 和 `regional_terrain.jpg` 生成 `raw_data/vectors_qa_overlay.jpg`，用 `read_file` 确认无偏移、无穿岛。
+
+### Phase 3：准备 AI 史诗画面与 Wikimedia 实景地标（Visual Gate 3）
+1. **AI 史诗过场（2–3 张，16:9，无文字无水印）**：使用 `image-generator` 子代理生成：
+   - `public/photos/ai_opening.jpg`：开篇大片底图（右侧展现核心城池与山河，**左侧三分之一偏暗留白给金色主标题**）；
+   - `public/photos/ai_climax.jpg`：全片高潮/悲剧或鼎盛瞬间的历史意象图（片中标注 `AI生成画面 · XXX意象（示意）`）。
+2. **真实地标照片（4–6 张，严格 CC0 / CC BY / CC BY-SA）**：
+   ```bash
+   python3 "$SKILL_DIR/scripts/fetch_city_photos.py" search --query "<City Landmark>" --limit 8
+   python3 "$SKILL_DIR/scripts/fetch_city_photos.py" download --manifest "$PROJECT_DIR/photos_manifest.json" --project-dir "$PROJECT_DIR"
+   ```
+3. **强制 Gate 3**：用 `read_file` 审阅 `raw_data/wiki_photos_review.jpg` 与全部 AI 图，剔除游客杂乱、阴天发灰、纯石头铭牌等弱图。
+
+### Phase 4：合成旁白、时间轴与五声音阶配乐（Audio Gate 4）
+1. 编写 `<PROJECT_DIR>/script.json`（参考 [templates/script.example.json](./templates/script.example.json)），为每个 `beat` 标注 `yearBadge`、`timelinePos` 与配乐情绪 `mood`（`epic | geo | tension | somber | hope`）。
+2. 运行音频流水线：
+   ```bash
+   python3 "$SKILL_DIR/scripts/build_city_audio.py" --script "$PROJECT_DIR/script.json" --project-dir "$PROJECT_DIR"
+   ```
+   *(若用户只需要纯旁白版，加 `--narration-only`。)*
+3. **强制 Gate 4**：用 `ffmpeg` 截取 `master_audio.mp3` 的开头、中段、结尾各 20 秒，用 `read_file` 试听确认人声饱满清晰、无截断漏字、配乐情绪转场自然。
+
+### Phase 5：编写城市代码地图编排 (`src/CityDocumentary.tsx`)
+1. 安装前端依赖：`cd "$PROJECT_DIR" && npm install`
+2. 参阅 [references/visual_system_and_code_map.md](./references/visual_system_and_code_map.md)，直接组合模板里的 `MultiLayerBasemap`、`GraticuleLayer`、`FlowingRiver`、`AnimatedWall`、`CampaignArrow`、`FactionNode`、`DistanceCaliper`、`HatchedZone`、`RailPulseLine` 以及 `HeroTitleOverlay`、`ChapterSealHeader`、`BambooQuoteCard`、`DynastyDashboard`、`ElevationProfileCard`、`ComparisonTableCard`、`PhotoCard`、`TimelineScrubber`、`SubtitleBar`、`EndingCtaCard` 编写 `src/CityDocumentary.tsx`：
+   - **全部动效必须动态锚定到 `beat(id)` 与 `sent(beatId, idx)`**，严禁硬编码秒数；
+   - **所有镜头的 `zoom` 必须 `>=` 对应底图的 `minSafeFullBleedZoom`**；
+   - 若该城有独特地理奇观（如开封地下城摞城、成都都江堰鱼嘴、西安唐长安 108 坊），再补写 1 个专属 SVG 组件放大爆款记忆点。
+3. 类型检查：`cd "$PROJECT_DIR" && npx tsc --noEmit`
+
+### Phase 6：16 帧全片视觉 QA（Visual Gate 5）
+```bash
+node "$SKILL_DIR/scripts/render_qa_stills.cjs" --project-dir "$PROJECT_DIR" --composition CityHistoryMap --count 16
+```
+**强制 Gate 5**：用 `read_file` 检查 `raw_data/qa_sheet_1.jpg`、`raw_data/qa_sheet_2.jpg` 及关键高清单帧，对照 [references/pitfalls_and_qa_gates.md](./references/pitfalls_and_qa_gates.md) 逐项排查黑边、文字碰撞、卡片换行与 HUD 重叠，修复后重出单帧确认。
+
+### Phase 7：1080p 成品渲染与交付校验
+```bash
+node "$SKILL_DIR/scripts/render_full_video.cjs" \
+  --project-dir "$PROJECT_DIR" \
+  --out "<WORKSPACE>/一张地图看懂<城市名>_<副标题>.mp4" \
+  --cover "<WORKSPACE>/一张地图看懂<城市名>_封面.jpg" \
+  --composition CityHistoryMap \
+  --concurrency 8
+```
+渲染完成后执行 `ffprobe` 校验音画时长一致，并从成片抽 9 帧拼 3×3 验证图用 `read_file` 终检，交付成片、1080p 封面及可复用源码链接。

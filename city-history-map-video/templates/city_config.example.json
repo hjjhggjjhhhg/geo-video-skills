@@ -1,0 +1,46 @@
+{
+  "cityId": "xian",
+  "cityName": "西安",
+  "center": { "lon": 108.9480, "lat": 34.2632 },
+  "layers": {
+    "macro": {
+      "z": 7,
+      "lonMin": 96.0,
+      "lonMax": 122.0,
+      "latMin": 26.0,
+      "latMax": 43.0,
+      "zFactor": 8.0,
+      "satellite": null
+    },
+    "regional": {
+      "z": 9,
+      "lonMin": 105.0,
+      "lonMax": 113.5,
+      "latMin": 31.8,
+      "latMax": 36.8,
+      "zFactor": 6.2,
+      "satellite": "eox"
+    },
+    "city": {
+      "z": 13,
+      "lonMin": 108.68,
+      "lonMax": 109.22,
+      "latMin": 34.08,
+      "latMax": 34.44,
+      "zFactor": 3.5,
+      "satellite": "esri"
+    }
+  },
+  "transect": {
+    "title": "关中南北向真实高程剖面",
+    "tileZoom": 9,
+    "samples": 110,
+    "waypoints": [
+      { "lon": 108.95, "lat": 33.82, "label": "秦岭主脊(2600m+)" },
+      { "lon": 108.95, "lat": 34.08, "label": "秦岭北麓" },
+      { "lon": 108.95, "lat": 34.26, "label": "长安城 · 关中平原" },
+      { "lon": 108.95, "lat": 34.42, "label": "渭河谷地" },
+      { "lon": 108.95, "lat": 34.78, "label": "陕北黄土高原" }
+    ]
+  }
+}

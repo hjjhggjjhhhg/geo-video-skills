@@ -1,0 +1,59 @@
+{
+  "title": "一张地图看懂西安",
+  "subtitle": "十三个王朝从这里起家，为什么唐朝之后再也没人定都长安？",
+  "tagline": "一座城的三千一百年",
+  "voice": {
+    "name": "zh-CN-YunjianNeural",
+    "rate": "+2%",
+    "pitch": "-3Hz",
+    "sentenceGap": 0.46,
+    "beatGap": 0.65,
+    "chapterGap": 1.35,
+    "firstGap": 1.4,
+    "lastHold": 4.2
+  },
+  "beats": [
+    {
+      "id": "hook_01",
+      "chapter": 0,
+      "chapterNum": "",
+      "chapterTitle": "",
+      "chapterSubtitle": "",
+      "yearBadge": "904年 · 唐末",
+      "timelinePos": null,
+      "mood": "epic",
+      "sentences": [
+        "公元904年春天，朱温一声令下，把当时世界上最大的都城拆得只剩木头，顺着渭河漂去了洛阳。",
+        "这座城叫长安，它脚下，就是今天的西安。"
+      ]
+    },
+    {
+      "id": "ch1_01",
+      "chapter": 1,
+      "chapterNum": "一",
+      "chapterTitle": "四塞之地",
+      "chapterSubtitle": "关中为什么是天生帝王窝",
+      "yearBadge": "",
+      "timelinePos": null,
+      "mood": "geo",
+      "sentences": [
+        "想知道西安为什么能出十三个王朝，先看它站在哪儿。",
+        "南边秦岭像一堵两千多米高的墙，北边是黄土高原，东边函谷关、潼关一夫当关，西边大散关锁死陇西。"
+      ]
+    },
+    {
+      "id": "ch8_02",
+      "chapter": 8,
+      "chapterNum": "尾",
+      "chapterTitle": "城还在，路通了",
+      "chapterSubtitle": "从陆上丝路到欧亚枢纽",
+      "yearBadge": "今天 · 西安",
+      "timelinePos": 1.0,
+      "mood": "hope",
+      "sentences": [
+        "三千一百年，皇宫换了一茬又一茬，城墙里的钟鼓楼依然每天响起。",
+        "评论区告诉我，你去过西安哪一座城门，或者最难忘哪一条老街？"
+      ]
+    }
+  ]
+}
