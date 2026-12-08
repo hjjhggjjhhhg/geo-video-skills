@@ -3,6 +3,9 @@ import { Composition } from "remotion";
 import timelineRaw from "./timeline_data.json";
 import type { TimelineData } from "./geo/helpers";
 import { CityDocumentary } from "./CityDocumentary";
+import { ensureOpenSourceFontsLoaded } from "./loadFonts";
+
+ensureOpenSourceFontsLoaded();
 
 const TIMELINE = timelineRaw as TimelineData;
 

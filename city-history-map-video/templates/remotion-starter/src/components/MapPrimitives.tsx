@@ -14,9 +14,9 @@ import {
   type CameraState,
 } from "../geo/projection";
 
-// 仅使用免费可商用简体中文字体（SIL OFL 1.1：思源宋体/思源黑体/Noto CJK SC/霞鹜文楷），禁止商用版权系统字体
-export const FONT_SERIF = '"Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "LXGW WenKai", serif';
-export const FONT_SANS = '"Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif';
+// 仅使用免费可商用简体中文字体（SIL OFL 1.1：思源宋体/思源黑体/Noto SC/霞鹜文楷），禁止商用版权系统字体
+export const FONT_SERIF = '"Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "LXGW WenKai", serif';
+export const FONT_SANS = '"Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif';
 
 export function projList(pts: [number, number][], cam: CameraState): [number, number][] {
   return pts.map(([lon, lat]) => projectPoint(lon, lat, cam));
