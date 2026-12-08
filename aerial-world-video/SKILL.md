@@ -74,7 +74,7 @@ python3 -c "import numpy, cv2, scipy, PIL; print('Python stack OK')"
 python3 -c "import edge_tts; print('edge-tts OK')"
 ```
 
-Required: Node ≥ 18, Python 3 with `numpy`, `opencv-python` (`cv2`), `scipy`, `Pillow`, `edge-tts`; `ffmpeg`/`ffprobe`; network access to Esri/Mapzen/Wikimedia/Mixkit.
+Required: Node ≥ 18, Python 3 with `numpy`, `opencv-python` (`cv2`), `scipy`, `Pillow`, `edge-tts`; `ffmpeg`/`ffprobe`; network access to Esri/Mapzen/Wikimedia/Mixkit; **free commercial Simplified Chinese fonts** (`Noto Sans CJK SC` / `Source Han Sans SC`, SIL OFL 1.1 — e.g. `fonts-noto-cjk` on Linux or Source Han Sans SC on macOS).
 
 If `cv2` or `edge-tts` is missing:
 
@@ -227,7 +227,8 @@ Rules:
 
 - Only CC0 / Public domain / CC BY 1.0–4.0 / Mixkit Free License.
 - **Never** CC BY-SA, NC, ND, unknown, watermarked, film/TV/YouTube rips.
-- **Never** use a wrong landmark or irrelevant animal clip to fill a gap. If no accurate licensed video exists, use a verified CC0/CC BY photo or let the 3D satellite map carry the beat.
+- **Video-first, photo-fallback**: Always search for real licensed **videos** first (`search-wikimedia --kind video` and `search-mixkit`); only fall back to `--kind photo` when no accurate licensed video exists.
+- **Never** use a wrong landmark or irrelevant animal clip to fill a gap. If no accurate licensed video exists, fall back to a verified CC0/CC BY photo or let the 3D satellite map carry the beat.
 - CC BY requires on-screen end-card attribution and `CREDITS.md`. Do not remove.
 
 **GATE 3**: every clip's location is correct and authentic to this region's pillars, no watermark, 1280×720/30fps/no audio, photos 1600×900, credits complete.
@@ -324,11 +325,12 @@ Deliver:
 
 1. **Never probe geopolitical boundaries.** Run Phase 0 pre-check (`references/geopolitical_safety.md`). Never use raw Natural Earth political cutouts for Tier-2 border-sensitive nations (India McMahon Line/Kashmir, China, etc.) — switch to borderless natural geography (`all-land` + `softGeoClipPx`) or official compliant data.
 2. **Region-first duration & pillars (no padding, no forced wildlife quota).** Size runtime (`1–6 min`) and chapters to what genuinely defines that country.
-3. **No unlicensed media.** CC0 / PD / CC BY / Mixkit only. No CC BY-SA/NC/ND, no unknown, no film/TV/YouTube rips.
+3. **Video-first, no unlicensed media.** Always search licensed **videos** first (`--kind video` / Mixkit) before falling back to photos. CC0 / PD / CC BY / Mixkit only. No CC BY-SA/NC/ND, no unknown, no film/TV/YouTube rips.
 4. **No wrong landmark.** A missing shot is better than a fake location.
 5. **No `useFrame()` in React Three Fiber.** All animation from `useCurrentFrame()`.
 6. **`WORLD_W = WORLD_H * meta.aspect`.** Never hard-code the Australia 13.333 width.
 7. **Video layer must use `<Sequence>` + `<Video>` + `trimBefore` in frames.** Otherwise black/frozen video.
+8. **Free commercial Simplified Chinese fonts only (zero font copyright risk).** Use SIL OFL 1.1 fonts (`Noto Sans CJK SC` / `Source Han Sans SC` / `Noto Sans SC`). Never use copyrighted proprietary fonts (`PingFang SC`, `Microsoft YaHei`, `Hiragino Sans GB`, `STSong`, etc.).
 8. **No `-shortest` when muxing the cover.** It truncates the film.
 9. **Audio is narration-only by default.** No BGM baked in; the user adds their own.
 10. **Always pass Gates 1–5.** Visual bugs are seconds to fix as stills, minutes as full renders.

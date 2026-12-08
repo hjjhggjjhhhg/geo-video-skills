@@ -47,7 +47,9 @@ CC0 / Public domain / Mixkit 不强制署名，但建议保留鸣谢，显得专
 
 ---
 
-## 3. 搜索
+## 3. 搜索（强制默认先搜视频，再搜图片）
+
+**检索顺序铁律**：所有切镜素材**默认优先检索实拍视频**（`search-wikimedia --kind video` 与 `search-mixkit`）；只有在确认搜不到准确、高质量、授权合规的视频时，才降级调用 `--kind photo` 检索实景照片。
 
 ### Wikimedia Commons
 

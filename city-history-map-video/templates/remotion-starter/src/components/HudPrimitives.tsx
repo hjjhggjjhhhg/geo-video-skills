@@ -1,5 +1,9 @@
 import React from "react";
-import { Img, staticFile } from "remotion";
+import { Img, Sequence, staticFile, useVideoConfig } from "remotion";
+import { Video } from "@remotion/media";
+
+const isVideoFile = (src: string, mediaType?: "video" | "photo") =>
+  mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(src);
 import { clamp01, formatCoordDMS, metersPerPixel, type CameraState } from "../geo/projection";
 import { FONT_SANS, FONT_SERIF } from "./MapPrimitives";
 
@@ -11,21 +15,51 @@ export interface DynastyEntry {
 
 export const HeroTitleOverlay: React.FC<{
   imageSrc: string;
+  mediaType?: "video" | "photo";
+  videoStart?: number;
+  startFrame?: number;
+  durationInFrames?: number;
   cityName: string;
   hookLine1: string;
   hookLine2: string;
   tagline: string;
-  aiCaption: string;
+  mediaCaption?: string;
+  aiCaption?: string;
   opacity: number;
   t: number;
-}> = ({ imageSrc, cityName, hookLine1, hookLine2, tagline, aiCaption, opacity, t }) => {
+}> = ({
+  imageSrc,
+  mediaType,
+  videoStart = 0,
+  startFrame = 0,
+  durationInFrames,
+  cityName,
+  hookLine1,
+  hookLine2,
+  tagline,
+  mediaCaption,
+  aiCaption,
+  opacity,
+  t,
+}) => {
+  const { fps } = useVideoConfig();
   if (opacity <= 0.01) return null;
+  const captionText = mediaCaption ?? aiCaption ?? "";
+  const mediaStyle: React.CSSProperties = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    transform: `scale(${1.02 + t * 0.005})`,
+  };
   return (
     <div style={{ position: "absolute", inset: 0, opacity, overflow: "hidden", pointerEvents: "none" }}>
-      <Img
-        src={staticFile(imageSrc)}
-        style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.02 + t * 0.005})` }}
-      />
+      {isVideoFile(imageSrc, mediaType) ? (
+        <Sequence from={startFrame} durationInFrames={Math.max(1, durationInFrames ?? Math.round(fps * 12))} layout="none">
+          <Video src={staticFile(imageSrc)} muted trimBefore={Math.round(videoStart * fps)} style={mediaStyle} />
+        </Sequence>
+      ) : (
+        <Img src={staticFile(imageSrc)} style={mediaStyle} />
+      )}
       <div
         style={{
           position: "absolute",
@@ -76,9 +110,11 @@ export const HeroTitleOverlay: React.FC<{
           {tagline}
         </div>
       </div>
-      <div style={{ position: "absolute", right: 28, bottom: 22, fontFamily: FONT_SANS, fontSize: 14, color: "rgba(255,248,230,0.68)" }}>
-        {aiCaption}
-      </div>
+      {captionText && (
+        <div style={{ position: "absolute", right: 28, bottom: 22, fontFamily: FONT_SANS, fontSize: 14, color: "rgba(255,248,230,0.68)" }}>
+          {captionText}
+        </div>
+      )}
     </div>
   );
 };
@@ -432,18 +468,35 @@ export const BigCalligraphyBanner: React.FC<{ text: string; sub: string; opacity
 
 export const PhotoCard: React.FC<{
   src: string;
+  mediaType?: "video" | "photo";
+  videoStart?: number;
+  startFrame?: number;
+  durationInFrames?: number;
   title: string;
   sub: string;
   opacity: number;
   position?: "top-right" | "bottom-right" | "top-left-below";
-}> = ({ src, title, sub, opacity, position = "top-right" }) => {
+}> = ({ src, mediaType, videoStart = 0, startFrame = 0, durationInFrames, title, sub, opacity, position = "top-right" }) => {
+  const { fps } = useVideoConfig();
   if (opacity <= 0.01) return null;
   const pos: React.CSSProperties =
     position === "top-right" ? { right: 48, top: 56 } : position === "bottom-right" ? { right: 48, bottom: 165 } : { left: 48, top: 155 };
+  const mediaStyle: React.CSSProperties = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    transform: `scale(${1.0 + opacity * 0.04})`,
+  };
   return (
     <div style={{ position: "absolute", ...pos, width: 440, background: "rgba(14, 16, 20, 0.92)", border: "1.5px solid rgba(224, 186, 110, 0.62)", borderRadius: 10, overflow: "hidden", boxShadow: "0 20px 52px rgba(0,0,0,0.72)", opacity, transform: `translateY(${(1 - opacity) * 14}px)` }}>
       <div style={{ width: "100%", height: 270, overflow: "hidden" }}>
-        <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.0 + opacity * 0.04})` }} />
+        {isVideoFile(src, mediaType) ? (
+          <Sequence from={startFrame} durationInFrames={Math.max(1, durationInFrames ?? Math.round(fps * 10))} layout="none">
+            <Video src={staticFile(src)} muted trimBefore={Math.round(videoStart * fps)} style={mediaStyle} />
+          </Sequence>
+        ) : (
+          <Img src={staticFile(src)} style={mediaStyle} />
+        )}
       </div>
       <div style={{ padding: "10px 16px 12px", display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
         <span style={{ fontFamily: FONT_SERIF, fontSize: 20, fontWeight: 700, color: "#FFF4D8" }}>{title}</span>
@@ -453,16 +506,42 @@ export const PhotoCard: React.FC<{
   );
 };
 
-export const FullscreenCutaway: React.FC<{ src: string; caption: string; opacity: number; progress: number }> = ({
+export const FullscreenCutaway: React.FC<{
+  src: string;
+  mediaType?: "video" | "photo";
+  videoStart?: number;
+  startFrame?: number;
+  durationInFrames?: number;
+  caption: string;
+  opacity: number;
+  progress: number;
+}> = ({
   src,
+  mediaType,
+  videoStart = 0,
+  startFrame = 0,
+  durationInFrames,
   caption,
   opacity,
   progress,
 }) => {
+  const { fps } = useVideoConfig();
   if (opacity <= 0.01) return null;
+  const mediaStyle: React.CSSProperties = {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    transform: `scale(${1.03 + 0.06 * clamp01(progress)})`,
+  };
   return (
     <div style={{ position: "absolute", inset: 0, opacity, overflow: "hidden", pointerEvents: "none" }}>
-      <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.03 + 0.06 * clamp01(progress)})` }} />
+      {isVideoFile(src, mediaType) ? (
+        <Sequence from={startFrame} durationInFrames={Math.max(1, durationInFrames ?? Math.round(fps * 10))} layout="none">
+          <Video src={staticFile(src)} muted trimBefore={Math.round(videoStart * fps)} style={mediaStyle} />
+        </Sequence>
+      ) : (
+        <Img src={staticFile(src)} style={mediaStyle} />
+      )}
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(8,10,14,0.28) 0%, rgba(8,10,14,0.05) 55%, rgba(8,10,14,0.68) 100%)" }} />
       <div style={{ position: "absolute", right: 28, bottom: 22, fontFamily: FONT_SANS, fontSize: 14, color: "rgba(255,248,232,0.72)", textShadow: "0 1px 4px rgba(0,0,0,0.9)" }}>
         {caption}

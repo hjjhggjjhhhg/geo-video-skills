@@ -30,7 +30,7 @@ Always consult the reference files before writing region configs or camera timel
 
 - **Executable Pipeline Scripts**:
   - [scripts/build_region_data.py](./scripts/build_region_data.py) — Universal LAEA reprojection, tile fetcher (Esri Imagery + Mapzen Terrarium DEM), land-clipped zone texture builder, continuous river exporter, 4-panel QA generator, **`all-land` borderless mode + soft edge fading**, and **built-in geopolitical guardrail**. Supports both `meridian` (N–S) and `parallel` (W–E) slicing.
-  - [scripts/fetch_landmark_photos.py](./scripts/fetch_landmark_photos.py) — Wikimedia Commons landmark searcher (enforcing valid `1280px`/`1920px` widths) + focal 2:3 vertical cropper (`900×1350`) + review strip builder.
+  - [scripts/fetch_landmark_photos.py](./scripts/fetch_landmark_photos.py) — **Video-first** Wikimedia Commons & Mixkit landmark media searcher (defaults to `--kind video`, falls back to `--kind photo` with valid `1280px`/`1920px` widths, enforces CC0/PD/CC BY/Mixkit licenses) + 2:3 vertical focal cropper (`900×1350` for both MP4 videos & JPEG photos) + review strip builder.
   - [scripts/synthesize_doc_bgm.py](./scripts/synthesize_doc_bgm.py) — Zero-copyright procedural stereo electronic documentary BGM synthesizer synced to **any duration** (auto-scaling musical arc or explicit custom transition timestamps).
 - **Technical & Creative Manuals**:
   - [references/geopolitical_safety.md](./references/geopolitical_safety.md) — **Mandatory Pre-Check!** 3-tier border risk grading, McMahon Line / Kashmir / China GS / global dispute rules, borderless natural-geography reframing, and script guardrail behavior.
@@ -51,7 +51,7 @@ Before starting a new region, verify local tooling:
 node -v && npm -v && python3 -V && ffmpeg -version | head -n 1
 python3 -c "import numpy, cv2, scipy; print('Python stack OK')"
 ```
-Required: Node ≥ 18, Python 3 with `numpy`, `opencv-python` (`cv2`), `scipy`, and `ffmpeg` / `ffprobe`.
+Required: Node ≥ 18, Python 3 with `numpy`, `opencv-python` (`cv2`), `scipy`, `ffmpeg` / `ffprobe`, and **free commercial Simplified Chinese fonts** (`Noto Sans CJK SC` / `Source Han Sans SC`, SIL OFL 1.1).
 
 ---
 
@@ -123,19 +123,25 @@ for k, p in d['places'].items():
 
 ---
 
-### Phase 3: Search, Visually Verify & Crop Real Landmark Photos (Visual Gate 1B)
-Select **2–6 photos** matching your region's actual act count and signature traits (do NOT pad with weak or generic shots just to reach 5!).
-1. Search Wikimedia Commons using `fetch_landmark_photos.py search` (prefer `incategory:"Quality images..."` or short landmark keywords; script enforces Wikimedia's legal `1280px`/`1920px` thumbnail widths):
+### Phase 3: Search, Visually Verify & Crop Real Landmark Media — Video First, Photo Fallback (Visual Gate 1B)
+Select **2–6 real-world cutaways** matching your region's actual act count and signature traits (do NOT pad with weak or generic shots just to reach 5!).
+1. **Search real licensed VIDEOS first** (default `--kind video` on Wikimedia Commons CC0/PD/CC BY, plus Mixkit Free License):
    ```bash
-   python3 ~/.agents/skills/geo-slice-video/scripts/fetch_landmark_photos.py search --query "Milford Sound New Zealand" --limit 10
+   python3 ~/.agents/skills/geo-slice-video/scripts/fetch_landmark_photos.py search --query "Milford Sound New Zealand" --kind video --limit 10
+   python3 ~/.agents/skills/geo-slice-video/scripts/fetch_landmark_photos.py search-mixkit --category mountains --limit 20
    ```
-2. Save your selected URLs + focal centers (`cx`, `cy` in `[0..1]`) to `<PROJECT_DIR>/photos_manifest.json` and run:
+   **Fallback to photos only when no accurate licensed video exists**:
+   ```bash
+   python3 ~/.agents/skills/geo-slice-video/scripts/fetch_landmark_photos.py search --query "Milford Sound New Zealand" --kind photo --limit 10
+   ```
+2. Save your selected URLs (`kind: "video"` or `"photo"`) + focal centers (`cx`, `cy` in `[0..1]`) + license metadata to `<PROJECT_DIR>/photos_manifest.json` and run:
    ```bash
    python3 ~/.agents/skills/geo-slice-video/scripts/fetch_landmark_photos.py prepare \
      --manifest "<PROJECT_DIR>/photos_manifest.json" \
      --project-dir "<PROJECT_DIR>"
    ```
-3. **MANDATORY VISUAL GATE 1B**: Inspect `<PROJECT_DIR>/raw_data/photos_review_strip.jpg` with `read_file`. Replace any image that is overcast, blurry, cluttered with tourists, watermarked, geographically wrong, or awkwardly cropped before proceeding.
+   Videos are transcoded and 2:3 focal-cropped to `public/videos/<id>.mp4` (`900×1350`, 30fps, H.264, muted); fallback photos are saved to `public/photos/<id>.jpg` (`900×1350`).
+3. **MANDATORY VISUAL GATE 1B**: Inspect `<PROJECT_DIR>/raw_data/photos_review_strip.jpg` (includes video preview frames and photos) with `read_file`. Replace any clip/image that is overcast, blurry, cluttered with tourists, watermarked, geographically wrong, unlicensed, or awkwardly cropped before proceeding.
 
 ---
 
@@ -220,4 +226,6 @@ Then render 8–10 stills sampling across your actual `TOTAL_DURATION_SEC` (wipe
 - **System Chrome on macOS** (`remotion.config.ts`) to prevent `icudtl.dat` GPU crashes in Unicode paths.
 - **Exact GLSL/TS parity** on `shapeElevation()` and 16-bit integer-texel DEM decoding.
 - **Coastline-locked zone masks** (`region_zones.png`), never raw floating polygons over water.
+- **Video-first licensed media**: Always search licensed **videos** first (`--kind video` / `search-mixkit`) and fall back to `--kind photo` only when no accurate video exists. Only CC0 / Public domain / CC BY / Mixkit Free License.
+- **Free commercial Simplified Chinese fonts only**: Use SIL OFL 1.1 fonts (`Noto Sans CJK SC` / `Source Han Sans SC` / `Noto Sans SC`). Never use copyrighted system fonts (`PingFang SC`, `Microsoft YaHei`, `Hiragino Sans GB`, etc.).
 - **Always pass Visual Gates 1A, 1B, and 2** via `read_file` before running full MP4 rendering.

@@ -9,8 +9,8 @@
 | 元素 | 规范值 | 说明 |
 | --- | --- | --- |
 | 分辨率 / 帧率 | `1920 × 1080` @ `30 fps` | H.264 `crf=19`、`yuv420p`、`+faststart` |
-| 主标题 / 章节 / 典籍字体 | `"Songti SC", "STSong", "Noto Serif SC", serif` | 端庄历史金石质感 |
-| 字幕 / 数据 / 遥测字体 | `"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif` | 极致易读性 |
+| 主标题 / 章节 / 典籍字体 | `"Noto Serif CJK SC", "Source Han Serif SC", "Source Han Serif CN", "Noto Serif SC", "LXGW WenKai", serif` | SIL OFL 1.1 免费可商用简体中文字体（端庄历史金石质感；禁用 `Songti SC`/`STSong` 等商用版权字体） |
+| 字幕 / 数据 / 遥测字体 | `"Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif` | SIL OFL 1.1 免费可商用简体中文字体（极致易读性；禁用 `PingFang SC`/`Microsoft YaHei`/`Hiragino Sans GB` 等商用版权字体） |
 | 金属古金渐变（主标题/大字） | `#FFF3B8 → #F5C85E → #C98A28` | 配合 `drop-shadow(0 8px 22px rgba(0,0,0,0.9))` |
 | 朱红章印（章节方块/朝代胶囊） | `#B52E24 → #8F1E18`（纯色 `#A82820`） | 细微暖金内描边 `rgba(255,220,170,0.28)` |
 | 卡片底色与金边 | `rgba(15, 18, 24, 0.88)` + `1.3px solid rgba(220, 180, 102, 0.6)` | 悬浮于地图之上不闷不糊 |

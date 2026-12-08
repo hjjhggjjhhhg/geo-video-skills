@@ -12,7 +12,7 @@ export interface EndCreditProps {
   disclaimer?: string; // e.g. "仅作自然地貌示意 · 不涉及行政边界"
 }
 
-const FONT_STACK = '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+const FONT_STACK = '"Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif';
 
 export const EndCreditCard: React.FC<EndCreditProps> = ({
   opacity,
@@ -74,7 +74,7 @@ export const EndCreditCard: React.FC<EndCreditProps> = ({
         <div style={{ position: "absolute", bottom: 34, left: 36, right: 36, opacity: subFade * 0.55, fontSize: 12, color: "rgba(195,208,226,0.72)", lineHeight: 1.6 }}>
           影像与高程数据：Esri World Imagery · Mapzen Terrarium DEM · Natural Earth
           <br />
-          实景摄影：Wikimedia Commons (CC)
+          实景影像：Wikimedia Commons (CC0 / CC BY) · Mixkit Free License
           {disclaimer && (
             <>
               <br />

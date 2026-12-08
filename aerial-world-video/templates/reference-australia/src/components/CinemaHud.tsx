@@ -22,7 +22,7 @@ interface Props {
 }
 
 const FONT_STACK =
-  '"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif';
+  '"Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif';
 
 export const CinemaHud: React.FC<Props> = ({ assets, state }) => {
   const { places: placesDict } = assets.vectors;

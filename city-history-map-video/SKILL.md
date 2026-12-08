@@ -20,7 +20,8 @@ description: >-
 
 > **两条铁律**：
 > 1. **一城一魂，拒绝干巴巴编年史**：每座城先提炼一个“强反差历史开场事件 + 藏在地图里的地理宿命（核心母题）”，再选最能震撼观众的 2–3 个专属代码地图组件（如开封地上悬河与地下六层城摞城、西安汉/唐/明嵌套与三门峡卡脖子、成都都江堰鱼嘴分水与三千年城址不移）。
-> 2. **严格过五道 QA 门禁**：底图满屏无黑边校验 → 矢量叠图对齐校验 → 实景/AI 画面筛查 → TTS 截断自检与试听 → 16 帧全片关键帧抽检，全部过关才跑全片 1080p 渲染。
+> 2. **严格过五道 QA 门禁**：底图满屏无黑边校验 → 矢量叠图对齐校验 → 实拍视频/照片（先视频后图片，实在没有才 AI 兜底）筛查 → TTS 截断自检与试听 → 16 帧全片关键帧抽检，全部过关才跑全片 1080p 渲染。
+> 3. **免费可商用简体中文字体红线**：全片标题、字幕、地图标注与数据卡片仅允许使用 SIL OFL 1.1 免费可商用简体中文字体（思源宋体 `Noto Serif CJK SC` / `Source Han Serif SC`、思源黑体 `Noto Sans CJK SC` / `Source Han Sans SC`、霞鹜文楷 `LXGW WenKai`），**严禁使用**苹方（`PingFang SC`）、微软雅黑（`Microsoft YaHei`）、冬青黑体（`Hiragino Sans GB`）、华文宋体（`Songti SC` / `STSong`）等带商用版权风险的字体。
 
 ---
 
@@ -30,7 +31,7 @@ description: >-
   - [scripts/build_city_maps.py](./scripts/build_city_maps.py) — 读取 `city_config.json`，并发抓取 AWS Mapzen Terrarium DEM + EOX Sentinel-2 + Esri World Imagery + Natural Earth 10m 湖海，生成三层满屏 Web Mercator 底图、`public/maps/map_bounds.json`、`raw_data/maps_qa_preview.jpg` 及安全满屏缩放阈值 `minSafeFullBleedZoom`。
   - [scripts/sample_dem_transect.py](./scripts/sample_dem_transect.py) — 从已缓存的 Terrarium DEM 瓦片沿城市定制路径采样真实海拔断面，输出 `public/maps/dem_transect.json`。
   - [scripts/build_city_audio.py](./scripts/build_city_audio.py) — 逐句 `edge-tts`（含并发限流 + 截断自检自动重跑）+ 纪录片暖声 EQ/压缩 + 按 `mood` 自动编曲的五声音阶古风配乐（战鼓/弦乐/物理建模古筝/毡槌钢琴）+ 人声侧链闪避，输出 `src/timeline_data.json` 与 `public/audio/master_audio.mp3`。
-  - [scripts/fetch_city_photos.py](./scripts/fetch_city_photos.py) — Wikimedia Commons 横版 CC0/CC BY 地标照片检索、下载与 `raw_data/wiki_photos_review.jpg` 拼图审查。
+  - [scripts/fetch_city_photos.py](./scripts/fetch_city_photos.py) — **默认先搜视频、再回退图片**的 Wikimedia Commons / Mixkit 横版 CC0/CC BY/Mixkit 实景地标素材检索、转码/下载与 `raw_data/wiki_photos_review.jpg` 拼图审查。
   - [scripts/render_qa_stills.cjs](./scripts/render_qa_stills.cjs) — 单次打包 + 系统 Chrome 批量渲染 16 张全片关键帧并生成 `raw_data/qa_sheet_1.jpg` / `qa_sheet_2.jpg`（规避中文路径 `icudtl.dat` 崩溃）。
   - [scripts/render_full_video.cjs](./scripts/render_full_video.cjs) — 输出 1080p 干净封面 + 完整 1080p H.264 成片，自动执行无损 `+faststart` 封装。
 - **技术与创作手册 (`references/`)**：
@@ -86,16 +87,23 @@ ls "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
    - 核心城市与山川地标坐标字典 `places`。
 2. **强制 Gate 2**：用 Python PIL 将所有河流与城墙多边形叠画到 `city_satellite.jpg` 和 `regional_terrain.jpg` 生成 `raw_data/vectors_qa_overlay.jpg`，用 `read_file` 确认无偏移、无穿岛。
 
-### Phase 3：准备 AI 史诗画面与 Wikimedia 实景地标（Visual Gate 3）
-1. **AI 史诗过场（2–3 张，16:9，无文字无水印）**：使用 `image-generator` 子代理生成：
-   - `public/photos/ai_opening.jpg`：开篇大片底图（右侧展现核心城池与山河，**左侧三分之一偏暗留白给金色主标题**）；
-   - `public/photos/ai_climax.jpg`：全片高潮/悲剧或鼎盛瞬间的历史意象图（片中标注 `AI生成画面 · XXX意象（示意）`）。
-2. **真实地标照片（4–6 张，严格 CC0 / CC BY / CC BY-SA）**：
+### Phase 3：先搜实拍视频 → 再搜实景照片 → 实在没有才生图（Visual Gate 3）
+> **素材优先级铁律**：实测表明观众更信任真实地标航拍与历史实景，不喜欢过度使用 AI 生图。所有开场背景、章节过场与实景画中画必须严格遵守 **「1. 真实视频优先 → 2. 真实高清照片次之 → 3. 实在搜不到才 AI 生图兜底」** 的三级顺序。
+
+1. **第一顺位：检索可商用真实地标视频（默认 `--kind video`，CC0 / Public domain / CC BY / Mixkit）**：
    ```bash
-   python3 "$SKILL_DIR/scripts/fetch_city_photos.py" search --query "<City Landmark>" --limit 8
+   python3 "$SKILL_DIR/scripts/fetch_city_photos.py" search --query "<City Landmark>" --kind video --limit 10
+   python3 "$SKILL_DIR/scripts/fetch_city_photos.py" search-mixkit --category china --limit 20
+   ```
+   优先为开场背景（`HeroTitleOverlay`）、高潮全屏切镜（`FullscreenCutaway`）和画中画（`PhotoCard`）匹配真实航拍/地标视频（`public/videos/wiki_<id>.mp4`）。
+2. **第二顺位：检索真实地标高清横版照片（仅在搜不到合适视频时回退 `--kind photo`）**：
+   ```bash
+   python3 "$SKILL_DIR/scripts/fetch_city_photos.py" search --query "<City Landmark>" --kind photo --limit 8
    python3 "$SKILL_DIR/scripts/fetch_city_photos.py" download --manifest "$PROJECT_DIR/photos_manifest.json" --project-dir "$PROJECT_DIR"
    ```
-3. **强制 Gate 3**：用 `read_file` 审阅 `raw_data/wiki_photos_review.jpg` 与全部 AI 图，剔除游客杂乱、阴天发灰、纯石头铭牌等弱图。
+3. **最后兜底（仅当真实视频与照片均缺失时）：AI 意象画面**：
+   - 只有在目标历史场景已完全不存于世、且 Wikimedia/Mixkit 确实检索不到任何可用的真实视频或实景照片时，才允许使用 `image-generator` 补充（16:9，无文字无水印，若用作开场则左侧三分之一偏暗留白，并在片中右下角清晰标注 `AI生成画面 · XXX意象（示意）`）。能用真实视频或照片的镜头绝不生图。
+4. **强制 Gate 3**：用 `read_file` 审阅 `raw_data/wiki_photos_review.jpg`（含视频抽帧缩略图与照片）及任何兜底 AI 图，剔除游客杂乱、阴天发灰、纯石头铭牌、带水印或授权不合规的素材。
 
 ### Phase 4：合成旁白、时间轴与五声音阶配乐（Audio Gate 4）
 1. 编写 `<PROJECT_DIR>/script.json`（参考 [templates/script.example.json](./templates/script.example.json)），为每个 `beat` 标注 `yearBadge`、`timelinePos` 与配乐情绪 `mood`（`epic | geo | tension | somber | hope`）。

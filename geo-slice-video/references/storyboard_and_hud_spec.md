@@ -51,7 +51,7 @@ Pick **only** the modules that authentically define THIS country/region (map eac
 Never shift all camera keyframes every time you add, remove, or retime a landscape photo!
 Use the deterministic piecewise clock mapper in `src/playback.ts`:
 - Author the entire 3D map choreography cleanly on `mapSec ∈ [0, MAP_CORE_END]` (e.g., `32s` for a tight 45s New Zealand cut, `61.6s` for a full 76s continental cut, `78s` for a 98s epic cut).
-- Declare `2–6` photos as `{ file, title, subtitle, insertAtMapSec, holdSec, zoomFrom, zoomTo, panXFrom, panXTo }` (`holdSec` typically `2.2–2.8s`).
+- Declare `2–6` video/photo cutaways (**prefer `type: "video"` from `videos/<id>.mp4` first**, falling back to `type: "photo"` from `photos/<id>.jpg`) as `{ id, file, type, videoStart, title, subtitle, insertAtMapSec, holdSec, zoomFrom, zoomTo, panXFrom, panXTo }` (`holdSec` typically `2.4–3.5s` for video clips, `2.2–2.8s` for photos).
 - During each cutaway, `resolvePlayback(frame)` smoothly cross-fades (`0.42s`) the photo in over the 3D canvas, lets `mapSec` drift gently (`0.04×` speed) while the photo fills the screen with a `1.00 -> 1.08` Ken Burns push, then cross-fades back into the exact next camera motion.
 - Total duration automatically computes as:
   `TOTAL_DURATION_SEC = ceil(MAP_CORE_END + sum(holdSec - fadeSec) + END_CREDIT_SEC)`.
@@ -77,7 +77,7 @@ Keep a cohesive, high-trust "National Geographic meets sleek sci-fi cartography"
     - **Iconic Transcontinental Railways** → Articulated 5-car `TrainModel` snaking along curves.
     - **Long-Haul Air Corridors** → `PlaneModel` (`livery="airliner"`) flying high along a glowing great-circle sky arc with ground tether.
     - **Polar / Arctic / Ocean Lanes** → `IcebreakerModel` (or ship) carving a glowing cyan wake along offshore water.
-- **Typography**: `"PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif` (zero remote webfont latency on macOS/Linux).
+- **Typography (Free Commercial Simplified Chinese Fonts ONLY)**: `"Noto Sans CJK SC", "Source Han Sans SC", "Source Han Sans CN", "Noto Sans SC", "WenQuanYi Micro Hei", sans-serif` (SIL OFL 1.1 open-source free commercial fonts; **strictly forbid** proprietary copyrighted fonts like `PingFang SC`, `Microsoft YaHei`, `Hiragino Sans GB`, `STSong` to prevent commercial copyright disputes).
   - Main video title: `40px` Bold (`700`), tracking `0.08em`, crisp dark drop shadow.
   - Subtitle: `19px` Regular, `rgba(240,243,248,0.90)`.
   - City labels: `16px` SemiBold white + `7px` white dot with gold ring; Hero peaks/landmarks: `20px` Bold `#ffe38e` + `10px` glowing gold dot + elevation sublabel.
@@ -105,5 +105,5 @@ Always register a dedicated `<Still id="RegionCover" width={1080} height={1620} 
 Always make the co-production credit and optional disclaimer configurable via props:
 - Subtle blurred translucent overlay (`rgba(6,10,18,0.94)`, `backdropFilter: blur(6px)`) so the 3D terrain glows softly behind;
 - Animated expanding golden hairline divider;
-- Transparent attribution of open data sources (`Esri World Imagery · Mapzen Terrarium DEM · Natural Earth · Wikimedia Commons`);
+- Transparent attribution of open data sources (`Esri World Imagery · Mapzen Terrarium DEM · Natural Earth · Wikimedia Commons · Mixkit Free License`);
 - Optional `disclaimer` line (e.g. `仅作自然地貌示意 · 不涉及行政边界`) whenever using borderless natural-geography mode.

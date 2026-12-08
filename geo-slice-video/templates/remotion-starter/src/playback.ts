@@ -4,6 +4,8 @@ import { PhotoCutawayState } from "./components/PhotoCutaway";
 export interface PhotoCutawaySpec {
   id: string;
   file: string;
+  type?: "video" | "photo";
+  videoStart?: number;
   title: string;
   subtitle: string;
   footerText?: string;
@@ -31,7 +33,7 @@ export function computeTotalDurationSec(cfg: PlaybackConfig): number {
 
 /**
  * Non-destructive playback clock mapper:
- * Interleaves real landscape photo cutaways into a continuous 3D map timeline without shifting keyframes.
+ * Interleaves real landscape video/photo cutaways into a continuous 3D map timeline without shifting keyframes.
  */
 export function resolvePlayback(frame: number, cfg: PlaybackConfig) {
   const videoSec = frame / cfg.fps;
@@ -46,6 +48,9 @@ export function resolvePlayback(frame: number, cfg: PlaybackConfig) {
 
   for (const spec of cfg.photos) {
     const segMapDur = spec.insertAtMapSec - cursorMap;
+    const cutawayStartFrame = Math.max(0, Math.round((cursorVideo + segMapDur - fade * 0.5) * cfg.fps));
+    const cutawayDurationFrames = Math.max(1, Math.round(spec.holdSec * cfg.fps));
+
     if (videoSec < cursorVideo + segMapDur) {
       mapSec = cursorMap + (videoSec - cursorVideo);
       const distToEnd = cursorVideo + segMapDur - videoSec;
@@ -53,6 +58,8 @@ export function resolvePlayback(frame: number, cfg: PlaybackConfig) {
         const localT = fade * 0.5 - distToEnd;
         activePhoto = {
           ...spec,
+          startFrame: cutawayStartFrame,
+          durationInFrames: cutawayDurationFrames,
           opacity: smoothstep(0, fade, localT),
           progress: clamp01(localT / spec.holdSec),
         };
@@ -73,6 +80,8 @@ export function resolvePlayback(frame: number, cfg: PlaybackConfig) {
       const fadeOut = 1 - smoothstep(spec.holdSec - fade, spec.holdSec, localT);
       activePhoto = {
         ...spec,
+        startFrame: cutawayStartFrame,
+        durationInFrames: cutawayDurationFrames,
         opacity: clamp01(fadeIn * fadeOut),
         progress: clamp01(localT / spec.holdSec),
       };
@@ -85,6 +94,8 @@ export function resolvePlayback(frame: number, cfg: PlaybackConfig) {
       const localT = spec.holdSec - fade * 0.5 + afterEnd;
       activePhoto = {
         ...spec,
+        startFrame: cutawayStartFrame,
+        durationInFrames: cutawayDurationFrames,
         opacity: 1 - smoothstep(spec.holdSec - fade, spec.holdSec, localT),
         progress: clamp01(localT / spec.holdSec),
       };
